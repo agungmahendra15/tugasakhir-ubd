@@ -14,6 +14,9 @@
         <div class="d-flex justify-content-between">
             <h1>Daftar Blog Saya</h1>
             <a href="{{ route('posts.create') }}" class="btn btn-primary">Tulis Blog</a>
+            <a href="/post/pdf" class="btn btn-danger">
+                Export PDF
+            </a>
         </div>
         <a href="{{ route('posts.index') }}" class="btn btn-primary">Home</a>
 

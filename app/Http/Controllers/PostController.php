@@ -6,6 +6,7 @@ use App\Models\Post;
 use App\Models\Tag;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class PostController extends Controller
 {
@@ -84,5 +85,19 @@ class PostController extends Controller
         $post->delete();
 
         return redirect()->route('posts.table')->with('success', 'Blog berhasil dihapus.');
+    }
+
+    public function pdf()
+    {
+        $posts = Post::all();
+
+        $pdf = Pdf::loadView(
+            'datapdf',
+            compact('posts')
+        );
+
+        return $pdf->download(
+            'laporan.pdf'
+        );
     }
 }
